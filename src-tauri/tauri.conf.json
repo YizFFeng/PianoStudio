@@ -1,0 +1,2 @@
+{"productName":"Piano Studio","version":"0.0.1","identifier":"local.pianostudio.desktop","build":{"frontendDist":"../dist"},"app":{"windows":[{"title":"Piano Studio","width":1110,"height":790,"minWidth":900,"minHeight":650}],"security":{"csp":"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"}},"bundle":{"active":false,"icon":["icons/icon.ico"]}}
+

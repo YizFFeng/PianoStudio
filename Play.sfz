@@ -1,0 +1,91 @@
+<global> offset=1682 volume=11.522747 ampeg_attack=0 ampeg_release=0.10 amp_veltrack=100 polyphony=128 note_polyphony=16 note_selfmask=off
+<region> offset_cc20=3211 key=36 sample=samples/a49.mp3
+<region> offset_cc20=2689 key=37 sample=samples/b49.mp3
+<region> offset_cc20=2828 key=38 sample=samples/a50.mp3
+<region> offset_cc20=2619 key=39 sample=samples/b50.mp3
+<region> offset_cc20=2508 key=40 sample=samples/a51.mp3
+<region> offset_cc20=3002 key=41 sample=samples/a52.mp3
+<region> offset_cc20=2513 key=42 sample=samples/b52.mp3
+<region> offset_cc20=2482 key=43 sample=samples/a53.mp3
+<region> offset_cc20=2302 key=44 sample=samples/b53.mp3
+<region> offset_cc20=2748 key=45 sample=samples/a54.mp3
+<region> offset_cc20=2636 key=46 volume=13.94 pan=4.16 sample=samples/b54.mp3
+<region> offset_cc20=2801 key=47 sample=samples/a55.mp3
+<region> offset_cc20=3630 key=48 sample=samples/a56.mp3
+<region> offset_cc20=3020 key=49 sample=samples/b56.mp3
+<region> offset_cc20=2393 key=50 sample=samples/a57.mp3
+<region> offset_cc20=2635 key=51 sample=samples/b57.mp3
+<region> offset_cc20=2307 key=52 sample=samples/a48.mp3
+<region> offset_cc20=3155 key=53 sample=samples/a81.mp3
+<region> offset_cc20=2379 key=54 sample=samples/b81.mp3
+<region> offset_cc20=2468 key=55 sample=samples/a87.mp3
+<region> offset_cc20=2263 key=56 sample=samples/b87.mp3
+<region> offset_cc20=2599 key=57 sample=samples/a69.mp3
+<region> offset_cc20=2381 key=58 sample=samples/b69.mp3
+<region> offset_cc20=2427 key=59 sample=samples/a82.mp3
+<region> offset_cc20=2435 key=60 sample=samples/a84.mp3
+<region> offset_cc20=2478 key=61 sample=samples/b84.mp3
+<region> offset_cc20=2174 key=62 sample=samples/a89.mp3
+<region> offset_cc20=2958 key=63 sample=samples/b89.mp3
+<region> offset_cc20=2818 key=64 sample=samples/a85.mp3
+<region> offset_cc20=2448 key=65 sample=samples/a73.mp3
+<region> offset_cc20=2461 key=66 sample=samples/b73.mp3
+<region> offset_cc20=2272 key=67 sample=samples/a79.mp3
+<region> offset_cc20=2092 key=68 sample=samples/b79.mp3
+<region> offset_cc20=2050 key=69 sample=samples/a80.mp3
+<region> offset_cc20=2113 key=70 sample=samples/b80.mp3
+<region> offset_cc20=2846 key=71 sample=samples/a65.mp3
+<region> offset_cc20=2763 key=72 sample=samples/a83.mp3
+<region> offset_cc20=4435 key=73 sample=samples/b83.mp3
+<region> offset_cc20=1831 key=74 sample=samples/a68.mp3
+<region> offset_cc20=2247 key=75 sample=samples/b68.mp3
+<region> offset_cc20=2927 key=76 sample=samples/a70.mp3
+<region> offset_cc20=3032 key=77 sample=samples/a71.mp3
+<region> offset_cc20=1658 key=78 sample=samples/b71.mp3
+<region> offset_cc20=2386 key=79 sample=samples/a72.mp3
+<region> offset_cc20=1948 key=80 sample=samples/b72.mp3
+<region> offset_cc20=2420 key=81 sample=samples/a74.mp3
+<region> offset_cc20=2101 key=82 sample=samples/b74.mp3
+<region> offset_cc20=2896 key=83 sample=samples/a75.mp3
+<region> offset_cc20=2403 key=84 sample=samples/a76.mp3
+<region> offset_cc20=2772 key=85 sample=samples/b76.mp3
+<region> offset_cc20=2695 key=86 sample=samples/a90.mp3
+<region> offset_cc20=2253 key=87 sample=samples/b90.mp3
+<region> offset_cc20=3178 key=88 sample=samples/a88.mp3
+<region> offset_cc20=2377 key=89 sample=samples/a67.mp3
+<region> offset_cc20=2650 key=90 sample=samples/b67.mp3
+<region> offset_cc20=2721 key=91 sample=samples/a86.mp3
+<region> offset_cc20=2382 key=92 sample=samples/b86.mp3
+<region> offset_cc20=2054 key=93 sample=samples/a66.mp3
+<region> offset_cc20=2608 key=94 sample=samples/b66.mp3
+<region> offset_cc20=2612 key=95 sample=samples/a78.mp3
+<region> offset_cc20=2489 key=96 sample=samples/a77.mp3
+// Extended ranges: MIDI 21-35 and 97-108. Original regions stay untouched.
+<region> lokey=21 hikey=21 pitch_keycenter=36 tune=2.53 volume=8.5634 offset=3775 offset_cc20=1261 sample=samples/a49.mp3
+<region> lokey=22 hikey=22 pitch_keycenter=38 tune=2.31 volume=11.3697 offset=3468 offset_cc20=1193 sample=samples/a50.mp3
+<region> lokey=23 hikey=23 pitch_keycenter=37 tune=2.32 volume=13.5624 offset=3174 offset_cc20=1330 sample=samples/b49.mp3
+<region> lokey=24 hikey=24 pitch_keycenter=36 tune=2.02 volume=8.7483 offset=3523 offset_cc20=1480 sample=samples/a49.mp3
+<region> lokey=25 hikey=25 pitch_keycenter=39 tune=1.81 volume=13.6657 offset=3130 offset_cc20=1317 sample=samples/b50.mp3
+<region> lokey=26 hikey=26 pitch_keycenter=38 tune=1.61 volume=11.6206 offset=3142 offset_cc20=1494 sample=samples/a50.mp3
+<region> lokey=27 hikey=27 pitch_keycenter=36 tune=1.59 volume=8.9426 offset=3223 offset_cc20=1745 sample=samples/a49.mp3
+<region> lokey=28 hikey=28 pitch_keycenter=37 tune=1.69 volume=13.8903 offset=2701 offset_cc20=1754 sample=samples/b49.mp3
+<region> lokey=29 hikey=29 pitch_keycenter=40 tune=0.32 volume=8.5970 offset=2743 offset_cc20=1581 sample=samples/a51.mp3
+<region> lokey=30 hikey=30 pitch_keycenter=38 tune=1.24 volume=11.9318 offset=2730 offset_cc20=1845 sample=samples/a50.mp3
+<region> lokey=31 hikey=31 pitch_keycenter=39 tune=1.20 volume=14.1584 offset=2546 offset_cc20=1858 sample=samples/b50.mp3
+<region> lokey=32 hikey=32 pitch_keycenter=36 tune=1.23 volume=9.4628 offset=2592 offset_cc20=2337 sample=samples/a49.mp3
+<region> lokey=33 hikey=33 pitch_keycenter=38 tune=1.17 volume=12.4397 offset=2352 offset_cc20=2223 sample=samples/a50.mp3
+<region> lokey=34 hikey=34 pitch_keycenter=37 tune=1.18 volume=14.9296 offset=1919 offset_cc20=2487 sample=samples/b49.mp3
+<region> lokey=35 hikey=35 pitch_keycenter=36 tune=1.09 volume=10.6335 offset=2116 offset_cc20=2796 sample=samples/a49.mp3
+<region> lokey=97 hikey=97 pitch_keycenter=96 tune=0.48 volume=11.7106 offset=1682 offset_cc20=2468 sample=samples/a77.mp3
+<region> lokey=98 hikey=98 pitch_keycenter=95 tune=0.54 volume=11.1426 offset=1682 offset_cc20=2557 sample=samples/a78.mp3
+<region> lokey=99 hikey=99 pitch_keycenter=94 tune=0.61 volume=11.0935 offset=1682 offset_cc20=2529 sample=samples/b66.mp3
+<region> lokey=100 hikey=100 pitch_keycenter=96 tune=0.48 volume=11.1625 offset=1682 offset_cc20=2424 sample=samples/a77.mp3
+<region> lokey=101 hikey=101 pitch_keycenter=93 tune=0.50 volume=9.5108 offset=1682 offset_cc20=1882 sample=samples/a66.mp3
+<region> lokey=102 hikey=102 pitch_keycenter=95 tune=0.55 volume=10.4118 offset=1682 offset_cc20=2487 sample=samples/a78.mp3
+<region> lokey=103 hikey=103 pitch_keycenter=96 tune=0.48 volume=10.6144 offset=1682 offset_cc20=2375 sample=samples/a77.mp3
+<region> lokey=104 hikey=104 pitch_keycenter=94 tune=0.61 volume=10.1800 offset=1682 offset_cc20=2399 sample=samples/b66.mp3
+<region> lokey=105 hikey=105 pitch_keycenter=95 tune=0.54 volume=9.8637 offset=1682 offset_cc20=2437 sample=samples/a78.mp3
+<region> lokey=106 hikey=106 pitch_keycenter=96 tune=0.48 volume=10.0663 offset=1682 offset_cc20=2295 sample=samples/a77.mp3
+<region> lokey=107 hikey=107 pitch_keycenter=95 tune=0.55 volume=9.4983 offset=1682 offset_cc20=2384 sample=samples/a78.mp3
+<region> lokey=108 hikey=108 pitch_keycenter=96 tune=0.48 volume=9.7009 offset=1682 offset_cc20=2248 sample=samples/a77.mp3
+
