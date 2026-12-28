@@ -1,3 +1,6 @@
+// Piano Studio | 88-key mapping and voicing by YizFFeng
+// Copyright (c) 2026 YizFFeng. Personal NC-SA 1.0 applies to original contributions only.
+// Third-party recordings are excluded. Source reference: https://github.com/AutoPiano/AutoPiano/tree/2f3f519648215c4b10b4b0869b59b095a6d73593/static/samples/piano
 <global> offset=1682 volume=11.522747 ampeg_attack=0 ampeg_release=0.10 amp_veltrack=100 polyphony=128 note_polyphony=16 note_selfmask=off
 <region> offset_cc20=3211 key=36 sample=samples/a49.mp3
 <region> offset_cc20=2689 key=37 sample=samples/b49.mp3
