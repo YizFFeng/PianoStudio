@@ -1,7 +1,10 @@
 #![cfg_attr(not(test), windows_subsystem = "windows")]
 mod audio;
+mod compare;
 mod deck;
+mod detail;
 mod engine;
+mod expression;
 mod midi;
 mod presence;
 mod resonance;
@@ -161,6 +164,7 @@ impl Studio {
                 self.play()?
             }
         }
+
         self.instrument = file;
         Ok(())
     }
@@ -177,8 +181,10 @@ struct Status {
     block: u32,
     frames: u64,
     loaded: bool,
+    default_patch: bool,
     live: bool,
     legato: bool,
+
     hold: u64,
     name: Option<String>,
     gain: u64,
@@ -289,6 +295,15 @@ fn action(
             x.cut();
             Ok(())
         }
+        "reset" if bus.state.load(Relaxed) == 0 => {
+            x.disconnect();
+            x.stop();
+            x.instrument = None;
+            x.a.m.gain.store(35, Relaxed);
+            x.a.m.mode.store(1, Relaxed);
+            x.a.m.hold.store(0, Relaxed);
+            Ok(())
+        }
         "mode" if b <= 1 => {
             x.a.m.mode.store(b.into(), Relaxed);
             Ok(())
@@ -339,7 +354,9 @@ fn action(
         block: x.block,
         frames: m.frames.load(Relaxed),
         loaded: x.stream.is_some(),
+        default_patch: std::path::Path::new(FILE).is_file(),
         live: m.running.load(Relaxed) != 0,
+
         legato: m.mode.load(Relaxed) == 1,
         hold: m.hold.load(Relaxed),
         name: x
@@ -377,6 +394,9 @@ fn main() {
         .to_owned();
     std::env::set_current_dir(dir).unwrap();
     let mut x = Studio::default();
+    x.a.m.voiced.store(1, Relaxed);
+    x.a.m.expression.store(7, Relaxed);
+    x.a.m.monitor.store(3, Relaxed);
     x.scan();
     x.deck.scan();
     let s = Arc::new(Mutex::new(x));

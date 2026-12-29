@@ -24,7 +24,7 @@ int ps_load(Engine*p,const char*file,const char*text) noexcept {
  char* u=sfizz_get_unknown_opcodes(p->s);
  snprintf(p->err,sizeof p->err,"regions=%d preloaded=%zu unknown=[%s]",n,m,u?u:"");
  const bool builtin=std::strcmp(file,"Play.sfz")==0;
- bool ok=n>0 && m>0 && (!builtin || (n==88 && m==61)) && (!u||!*u);
+ bool ok=n>0 && m>0 && (!builtin || ((n==88 && m==61)||(n==176 && m==149))) && (!u||!*u);
  if(u)sfizz_free_memory(u);
  return ok;
  }catch(...){snprintf(p->err,sizeof p->err,"sfizz exception on load");return 0;}

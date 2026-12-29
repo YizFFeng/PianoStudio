@@ -39,6 +39,9 @@ pub fn default() -> String {
 pub struct Meter {
     pub running: A,
     pub mode: A,
+    pub monitor: A,
+    pub voiced: A,
+    pub expression: A,
 
     pub shaped: A,
     pub cleaned: A,
@@ -146,6 +149,8 @@ impl Audio {
         let mut resonance = crate::resonance::Resonance::new(hz);
         resonance.set(7);
         let mut eq = crate::presence::Presence::new(hz);
+        let mut detail = crate::detail::Detail::new(hz);
+        let mut compare = crate::compare::Compare::new(hz);
         let mut touch = crate::touch::Touch::default();
 
         let mut clock = 0u64;
@@ -154,6 +159,11 @@ impl Audio {
         const PIANO_TAIL: [u64; 128] = include!("timing.in");
         let tails = if builtin { PIANO_TAIL } else { [2400; 128] };
         let mut last_mode = None;
+        let mut phrase = crate::expression::Expression::default();
+        let mut last_flags = 0;
+        let mut gates = tails;
+        let mut batch = [None::<Event>; 128];
+        let mut last_voiced = false;
         let mut blend = 0f32;
         let mut step = 0f32;
         move |out: &mut [f32]| {
@@ -187,6 +197,18 @@ impl Audio {
                     }
                 }
                 s.silence();
+                phrase = Default::default();
+                last_flags = 0;
+                gates = tails;
+                if builtin {
+                    s.event(11, 22, 0);
+                }
+                last_voiced = false;
+                if builtin {
+                    s.event(11, 21, 0);
+                }
+                compare.reset();
+                detail.clear();
                 eq.reset();
                 resonance.reset();
                 let _ = visual.push((0, 0));
@@ -201,12 +223,32 @@ impl Audio {
                 m.pedal.store(0, Relaxed);
             }
 
+            // CC21 selects only future attacks; held voices keep their sample.
+            let voiced = builtin && m.voiced.load(Relaxed) != 0;
+            if voiced != last_voiced {
+                s.event(11, 21, if voiced { 127 } else { 0 });
+                last_voiced = voiced;
+            }
+            let flags = if legato && builtin && hz <= 48000 {
+                m.expression.load(Relaxed) & 7
+            } else {
+                0
+            };
+            if flags != last_flags {
+                if (flags ^ last_flags) & 2 != 0 {
+                    s.event(11, 22, if flags & 2 != 0 { 127 } else { 0 });
+                }
+                if flags == 0 || last_flags == 0 {
+                    phrase = Default::default();
+                }
+                last_flags = flags;
+            }
             // Compare absolute sample-frame positions. No per-note allocation or wall timer.
             let hold = m.hold.load(Relaxed) * hz as u64 / 1000;
             for (k, item) in release.iter_mut().enumerate() {
                 if let Some((at, v)) = *item {
                     let elapsed = if legato {
-                        clock - pressed_at[k] >= tails[k] * hz as u64 / 1000
+                        clock - pressed_at[k] >= gates[k] * hz as u64 / 1000
                     } else {
                         clock - at >= hold
                     };
@@ -220,8 +262,21 @@ impl Audio {
                     }
                 }
             }
-            for _ in 0..128 {
-                let Some(e) = q.pop() else { break };
+            // Only inspect events already in this callback. Bypass uses the original pop loop.
+            let mut block = 0u128;
+            if flags != 0 {
+                for item in &mut batch {
+                    *item = q.pop();
+                    let Some(event) = item else { break };
+                    if event.kind == 9 && (21..=108).contains(&event.key) {
+                        block |= 1u128 << event.key;
+                    }
+                }
+            }
+            for idx in 0..128 {
+                let Some(e) = (if flags != 0 { batch[idx] } else { q.pop() }) else {
+                    break;
+                };
                 let mut velocity = e.value;
                 if e.kind == 9 || e.kind == 8 {
                     let _ = visual.push((e.key, if e.kind == 9 { e.value } else { 0 }));
@@ -246,6 +301,7 @@ impl Audio {
                             m.repeated.fetch_add(1, Relaxed);
                         }
                         pressed_at[e.key as usize] = clock;
+                        gates[e.key as usize] = tails[e.key as usize];
                         m.on.fetch_add(1, Relaxed);
                         m.key.store(e.key.into(), Relaxed);
                         m.vel.store(e.value.into(), Relaxed);
@@ -260,6 +316,21 @@ impl Audio {
                                 m.down.iter().map(|a| a.load(Relaxed).count_ones()).sum()
                             };
                             velocity = touch.strike(e.key, clock * 1000 / hz as u64, held);
+                            if flags != 0 {
+                                let bits = (m.down[0].load(Relaxed) as u128
+                                    | ((m.down[1].load(Relaxed) as u128) << 64))
+                                    & (((1u128 << 88) - 1) << 21);
+                                let (v, percent) = phrase.attack(
+                                    flags,
+                                    clock * 1000 / hz as u64,
+                                    e.key,
+                                    velocity,
+                                    block,
+                                    bits,
+                                );
+                                velocity = v;
+                                gates[e.key as usize] = tails[e.key as usize] * percent / 100;
+                            }
                         }
                     }
                     8 => {
@@ -270,7 +341,7 @@ impl Audio {
                             continue;
                         }
                         let before_tail =
-                            !legato || clock - pressed_at[slot] < tails[slot] * hz as u64 / 1000;
+                            !legato || clock - pressed_at[slot] < gates[slot] * hz as u64 / 1000;
                         if before_tail
                             && (legato || hold > 0)
                             && was_down
@@ -288,6 +359,7 @@ impl Audio {
                     }
                     _ => {
                         touch = Default::default();
+                        phrase = Default::default();
                         m.pedal.store(0, Relaxed);
                         s.event(11, 64, 0);
                         release.fill(None);
@@ -350,6 +422,16 @@ impl Audio {
                     f[1] = (right * gain).clamp(-1., 1.);
                     peak = peak.max(f[0].abs()).max(f[1].abs());
                 }
+            }
+            let preview = bus.state.load(Relaxed) == 2;
+            if !preview {
+                let enabled = builtin && legato && hz <= 48000 && m.monitor.load(Relaxed) == 3;
+                if compare.cold() {
+                    detail.clear();
+                }
+                compare.process(out, enabled, |x| detail.residual(x));
+            } else {
+                compare.reset();
             }
             bus.process(out, &mut reader);
             if bus.state.load(Relaxed) == 2 {
